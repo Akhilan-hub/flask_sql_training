@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask + SQL Database App</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .container { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); width: 350px; text-align: center; }
+        h2 { color: #333; margin-bottom: 20px; }
+        .form-box { margin-bottom: 30px; }
+        input[type="text"] { padding: 12px; width: 60%; border: 2px solid #ddd; border-radius: 6px; font-size: 16px; outline: none; }
+        input[type="text"]:focus { border-color: #007bff; }
+        button { padding: 12px 20px; background-color: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; margin-left: 5px; }
+        button:hover { background-color: #0056b3; }
+        .db-box { border-top: 2px solid #eee; padding-top: 20px; text-align: left; }
+        .db-box h3 { color: #555; margin-bottom: 10px; }
+        ul { list-style-type: none; padding: 0; margin: 0; }
+        li { background: #f8f9fa; padding: 10px 15px; border-radius: 6px; margin-bottom: 8px; border-left: 4px solid #28a745; font-weight: 500; color: #333; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>SQL Database Project 🗄️</h2>
+        
+        <!-- 1. பெயரை வாங்க ஒரு அழகான ஃபார்ம் பாக்ஸ் -->
+        <div class="form-box">
+            <form action="/save" method="POST">
+                <input type="text" name="username" placeholder="Enter name..." required>
+                <button type="submit">Add</button>
+            </form>
+        </div>
+
+        <!-- 2. டேட்டாபேஸ்ல இருந்து வர்ற பெயர்களை காட்டும் பாக்ஸ் -->
+        <div class="db-box">
+            <h3>Database Records:</h3>
+            <ul>
+                <!-- Flask-ன் Jinja2 லூப் மூலமா டேட்டாவை வரிசையா பிரிச்சு காட்டுறோம் -->
+                {% for row in all_names %}
+                    <li>{{ row[0] }}</li>
+                {% else %}
+                    <li style="border-left-color: #ffc107; color: #777;">டேட்டாபேஸ் காலியாக உள்ளது!</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+</body>
+</html>
